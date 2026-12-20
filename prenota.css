@@ -42,7 +42,12 @@ textarea {resize:vertical;min-height:84px;max-height:200px;line-height:1.5}
 #booking .channels .icon {flex:none;width:22px;height:22px}
 #via-email .icon {stroke-width:1.55}
 .channels .primary:focus-visible {outline-color:var(--blue)}
-.channels .primary:active {transform:scale(.97)}
+.channels .primary:enabled:active {transform:scale(.97)}
+#booking .channels .primary:disabled {
+  background:#e1e2e3;color:#55595e;-webkit-text-fill-color:currentColor;
+  border:1px solid #c9cacc;opacity:1;cursor:not-allowed;
+}
+#email-status {display:block;font-weight:500;color:#505761}
 .primary {border-radius:8px;background:var(--sea);color:var(--paper);font-weight:600;display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:58px;font-size:17px;transition:background var(--quick),transform var(--quick) var(--ease)}
 .primary .icon {width:25px;height:25px}
 .hint {color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:14px}

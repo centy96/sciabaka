@@ -303,11 +303,13 @@
     finishView();viewTime=0;
     window.replayIntro();
   };
+  const portrait = matchMedia('(max-width:780px) and (orientation:portrait)');
   function moveView(dt){
     viewTime+=dt;
     if(viewTime>=interval)changeView(1);
     const part=viewTime/interval;
-    vistas[viewIndex].style.transform='scale('+(1+part*.063)+')';
+    const zoom = portrait.matches ? .018 : .063;
+    vistas[viewIndex].style.transform='scale('+(1+part*zoom)+')';
   }
 
   const mediaDialogOpen=()=>album.open || booking.open || nav.classList.contains('visible');

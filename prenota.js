@@ -326,7 +326,7 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (sending || notice.open || !validate()) return;
+    if (event.submitter?.disabled || sending || notice.open || !validate()) return;
     const email = event.submitter === byId('via-email');
     if (!email && event.submitter !== byId('via-whatsapp')) {
       byId('via-whatsapp').focus();
@@ -378,6 +378,7 @@
       return;
     }
 
+    if (byId('via-email').disabled) return dismiss();
     reply.value = reply.value.trim();
     if (!reply.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(reply.value)) {
       showError('reply','Inserisci un indirizzo email valido.');
