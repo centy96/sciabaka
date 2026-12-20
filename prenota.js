@@ -10,16 +10,17 @@
   const timeDialog = byId('time-dialog');
   const days = byId('days');
   const custom = byId('custom');
-  const mailHelp = byId('email-help');
-  const mailDraft = byId('compose-email');
-  const mailBody = byId('mail-body');
+  const delivery = byId('send-request');
+  const reply = byId('reply');
+  const edit = byId('edit-request');
+  const title = byId('request-title');
+  const error = byId('send-error');
   const notice = byId('request-info');
   const proceed = byId('proceed');
   const home = document.querySelector('.home');
   if (home && location.protocol === 'file:' && home.getAttribute('href') === '../#inizio') {
     home.href = '../index.html#inizio';
   }
-  byId('mail-address').textContent = form.dataset.email;
   const choice = { date: '', time: '' };
   let month;
 
@@ -78,7 +79,6 @@
     if (event.animationName === 'lift') event.target.classList.remove('changed');
   });
   function select(id, value, text) {
-    resetDraft();
     choice[id] = value;
     const button = byId(id);
     button.querySelector('span').textContent = text;
@@ -253,7 +253,6 @@
     if (guests.validity.valid) showError('guests');
   }
   function adjust(amount) {
-    resetDraft();
     const value = guests.validity.valid ? guests.valueAsNumber : 1;
     guests.value = Math.max(1, Math.min(Number(guests.max), value + amount));
     lift(guests, amount*6);
@@ -294,35 +293,6 @@
       'Mi confermate la disponibilità? Grazie!'
     ].filter(Boolean).join('\n\n');
   }
-  // La bozza resta nel dispositivo fino all'invio dall'app scelta.
-  function resetDraft() {
-    mailHelp.open = false;
-    mailHelp.hidden = true;
-    mailDraft.removeAttribute('href');
-    mailBody.value = '';
-    byId('copy-result').textContent = '';
-  }
-  form.addEventListener('input', resetDraft);
-  byId('prenota').addEventListener('close', resetDraft);
-  byId('copy-request').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(mailBody.value);
-      byId('copy-result').textContent = 'Testo copiato.';
-    } catch {
-      mailBody.focus();
-      mailBody.select();
-      byId('copy-result').textContent = 'Copia il testo selezionato.';
-    }
-  });
-  function openMail(text) {
-    const subject = 'Richiesta di prenotazione per '+italian(choice.date,{dateStyle:'short'})+' alle '+choice.time;
-    mailDraft.href = 'mailto:'+form.dataset.email+'?subject='+encodeURIComponent(subject)+
-      '&body='+encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
-    mailBody.value = text;
-    mailHelp.hidden = false;
-    mailDraft.click();
-    mailHelp.scrollIntoView({block:'nearest',behavior:'instant'});
-  }
   // Invio da un campo non deve aprire un'app senza una scelta esplicita.
   form.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.isComposing && event.target.matches('input')) {
@@ -331,32 +301,136 @@
       else byId('via-whatsapp').focus();
     }
   });
-  // La persona legge il riepilogo prima di passare all'app esterna.
-  byId('edit-request').onclick = () => notice.close();
-  notice.addEventListener('click', event => {
-    if (event.target === notice) notice.close();
-  });
+  // La richiesta email resta nel dialogo. Solo WhatsApp apre un'altra app.
+  let sending = false;
+  let sent = false;
+
+  function setHeading(lead, emphasis) {
+    title.querySelector('span').textContent = lead;
+    title.querySelector('em').textContent = emphasis;
+  }
+
+  function busy(value) {
+    sending = value;
+    delivery.setAttribute('aria-busy',String(value));
+    proceed.disabled = edit.disabled = reply.readOnly = value;
+    proceed.textContent = value ? 'Invio in corso…' : 'Invia richiesta';
+  }
+
+  function dismiss() {
+    if (!sending) notice.close();
+  }
+  edit.onclick = dismiss;
+  notice.addEventListener('cancel', event => { if (sending) event.preventDefault(); });
+  notice.addEventListener('click', event => { if (event.target === notice) dismiss(); });
+  reply.oninput = () => {
+    showError('reply');
+    error.textContent = '';
+  };
+
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (!validate()) return;
+    if (sending || notice.open || !validate()) return;
     const email = event.submitter === byId('via-email');
     if (!email && event.submitter !== byId('via-whatsapp')) {
       byId('via-whatsapp').focus();
       return;
     }
+    sent = false;
+    edit.hidden = false;
+    error.textContent = '';
+    showError('reply');
+    byId('reply-field').hidden = reply.disabled = !email;
     const party = guests.valueAsNumber === 1 ? '1 persona' : guests.valueAsNumber + ' persone';
     byId('request-summary').textContent = italian(choice.date,{day:'numeric', month:'long',year:'numeric'})+
       ' · '+choice.time+' · '+party;
-    byId('request-step').textContent = email ? 'Invia la richiesta via email.' : 'Invia la richiesta su WhatsApp.';
-    proceed.textContent = email ? 'Apri l’email' : 'Apri WhatsApp';
-    proceed.onclick = () => {
-      notice.close();
-      if (!validate()) return;
-      resetDraft();
-      if (email) openMail(message());
-      else window.location.assign(form.action + '?text=' + encodeURIComponent(message()));
-    };
+    setHeading(email ? 'Richiesta di' : 'Attendi la nostra',email ? 'prenotazione' : 'conferma');
+    byId('request-step').textContent = email ? 'Ti risponderemo via email.' : 'Invia la richiesta su WhatsApp.';
+    proceed.textContent = email ? 'Invia richiesta' : 'Apri WhatsApp';
     notice.showModal();
+    notice.scrollTop = 0;
   });
 
+  function accepted() {
+    sent = true;
+    setHeading('Richiesta','inviata');
+    byId('request-step').textContent = 'Grazie, ti risponderemo via email.';
+    edit.hidden = byId('reply-field').hidden = reply.disabled = true;
+    proceed.textContent = 'Chiudi';
+    // Il riepilogo rimane visibile, i dati dei campi vengono cancellati.
+    delivery.reset();
+    form.reset();
+    select('date','','Scegli la data');
+    select('time','','Scegli l’ora');
+    updateCounter();
+    title.focus();
+    notice.scrollTop = 0;
+  }
+
+  delivery.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sending) return;
+    if (sent) return dismiss();
+    if (!validate()) {
+      dismiss();
+      form.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
+    if (reply.disabled) {
+      dismiss();
+      window.location.assign(form.action + '?text=' + encodeURIComponent(message()));
+      return;
+    }
+
+    reply.value = reply.value.trim();
+    if (!reply.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(reply.value)) {
+      showError('reply','Inserisci un indirizzo email valido.');
+      reply.focus();
+      return;
+    }
+    if (byId('website').value) {
+      error.textContent = 'Invio bloccato. Chiamaci allo 0964 368776.';
+      return;
+    }
+    showError('reply');
+    error.textContent = '';
+    const data = {
+      _subject: 'Sciabaka · Richiesta tavolo del '+italian(choice.date,{dateStyle:'short'})+' alle '+choice.time,
+      _template: 'table',
+      Nome: byId('name').value.trim().replace(/\s+/gu,' '),
+      email: reply.value,
+      Data: italian(choice.date),
+      Ora: choice.time,
+      Persone: guests.valueAsNumber,
+      Note: byId('notes').value.trim() || 'Nessuna'
+    };
+
+    busy(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(),20000);
+    let ok = false;
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/'+form.dataset.email, {
+        method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'origin',
+        headers: {Accept:'application/json','Content-Type':'application/json'},
+        body: JSON.stringify(data), signal: controller.signal
+      });
+      // FormSubmit restituisce anche HTTP 200 con success: "false" prima dell’attivazione.
+      const result = await response.json();
+      ok = response.ok && (result?.success === true || result?.success === 'true');
+      if (!ok) {
+        error.textContent = 'Invio via email non riuscito. Riprova più tardi, scegli WhatsApp o chiamaci allo 0964 368776.';
+      }
+    } catch {
+      error.textContent = 'Non abbiamo potuto verificare l’invio. Prima di riprovare, chiamaci allo 0964 368776.';
+    } finally {
+      clearTimeout(timeout);
+      busy(false);
+    }
+    if (ok) accepted();
+    else {
+      proceed.focus({preventScroll:true});
+      error.scrollIntoView({block:'nearest'});
+    }
+  });
 })();

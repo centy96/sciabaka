@@ -43,12 +43,6 @@ textarea {resize:vertical;min-height:84px;max-height:200px;line-height:1.5}
 #via-email .icon {stroke-width:1.55}
 .channels .primary:focus-visible {outline-color:var(--blue)}
 .channels .primary:active {transform:scale(.97)}
-#email-help {margin:14px auto 0;border:none;font-size:14px;overflow-wrap:anywhere}
-#email-help summary {font:600 14px/1.5 var(--sans);text-align:center;letter-spacing:normal;padding:11px 0;text-decoration:underline;text-underline-offset:3px}
-#email-help summary::before,#email-help summary::after {display:none}
-#email-help strong {user-select:all}
-#mail-body {width:100%;margin-top:8px;display:block;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:#fffdf9}
-#copy-request {min-height:44px;text-decoration:underline;color:var(--blue);margin-right:10px}
 .primary {border-radius:8px;background:var(--sea);color:var(--paper);font-weight:600;display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:58px;font-size:17px;transition:background var(--quick),transform var(--quick) var(--ease)}
 .primary .icon {width:25px;height:25px}
 .hint {color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:14px}
@@ -230,7 +224,7 @@ dialog[open] {animation-duration:360ms}
   .actions legend {margin-bottom:5px}
 }
 
-/* Avviso mostrato prima di aprire la chat o la posta. */
+/* Riepilogo, invio dal sito e conferma del ristorante. */
 #request-info {width:min(410px,100vw - 32px);text-align:center}
 #request-info .dialog-body {padding:32px 28px 12px}
 #request-title {font-size:clamp(35px,8.5vw,43px);line-height:1;letter-spacing:-.04em;text-wrap:balance}
@@ -251,4 +245,35 @@ dialog[open] {animation-duration:360ms}
   #request-title em {display:inline}
   #request-summary {margin-top:13px;padding-block:9px}
   #request-text {max-width:42ch;margin:12px auto 16px;font-size:15px}
+}
+
+#request-title:focus {outline:none}
+#reply-field {margin:0 auto 18px;text-align:left}
+#reply-field label {font-size:15px;margin-bottom:6px}
+#reply {font-size:16px;min-height:48px;display:block;background:#fffdfac9;border-radius:3px}
+#reply[aria-invalid=true] {border-color:var(--error)}
+#reply-field .hint {margin:9px auto 0;font-size:13px;line-height:1.4;text-align:center;text-wrap:balance}
+#reply-field a {text-decoration:underline;text-underline-offset:2px}
+#send-error:not(:empty) {margin:0 auto 16px;color:var(--error);font-size:14px;line-height:1.4;text-wrap:balance}
+#proceed:disabled {opacity:.78;cursor:progress}
+#proceed:disabled::before {content:"";width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%}
+@media (prefers-reduced-motion:no-preference) {
+  #proceed:disabled::before {animation:posting 1s linear infinite}
+  @keyframes posting {to {transform:rotate(360deg)}}
+}
+#send-request:has(#edit-request[hidden]) {padding-bottom:28px}
+@media (max-height:660px) {
+  #send-request:has(#reply-field:not([hidden])) {padding-block:18px 6px}
+  #reply-field {margin-bottom:12px}
+  #reply {min-height:44px}
+  #request-summary {padding-block:9px;margin-top:12px}
+  #request-text {margin:11px auto 14px;font-size:15px}
+}
+@media (max-height:490px) and (min-width:560px) {
+  #request-info:has(#reply-field:not([hidden])) {width:min(650px,100vw - 32px)}
+  #send-request:has(#reply-field:not([hidden])) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  #reply-field {grid-column:2;grid-row:1/4;align-self:center}
+  #request-title,#request-summary,#request-text {grid-column:1}
+  #send-error {grid-column:1/-1}
+  #proceed,#edit-request {grid-column:1/-1}
 }

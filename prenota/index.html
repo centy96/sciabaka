@@ -10,9 +10,9 @@
   <meta property="og:description" content="Porto delle Grazie · Roccella Ionica">
   <link rel="icon" href="../assets/icona.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../stile.css">
-  <link rel="stylesheet" href="../prenota.css">
+  <link rel="stylesheet" href="../prenota.css?v=2">
   <link rel="stylesheet" href="pagina.css">
-  <script defer src="../prenota.js"></script>
+  <script defer src="../prenota.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -102,24 +102,16 @@
           <fieldset class="actions" aria-describedby="send-hint">
             <legend>Come vuoi inviare la richiesta?</legend>
             <div class="channels">
-              <button type="submit" id="via-whatsapp" class="primary" aria-label="Continua su WhatsApp">
+              <button type="submit" id="via-whatsapp" class="primary" aria-haspopup="dialog" aria-controls="request-info" aria-label="Continua su WhatsApp">
                 <svg class="icon" aria-hidden="true"><use href="#wa"/></svg>WhatsApp
               </button>
-              <button type="submit" id="via-email" class="primary" aria-label="Continua via email">
+              <button type="submit" id="via-email" class="primary" aria-haspopup="dialog" aria-controls="request-info" aria-label="Continua via email">
                 <svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>Email
               </button>
             </div>
             <p id="send-hint" class="hint">Il tavolo è riservato solo quando ricevi la conferma di Sciabaka.</p>
           </fieldset>
         </form>
-      <a id="compose-email" hidden>Apri la bozza email</a>
-      <details id="email-help" hidden>
-        <summary>L’app di posta non si apre?</summary>
-        <p>Scrivi a <strong id="mail-address"></strong> e incolla il testo della richiesta.</p>
-        <textarea id="mail-body" aria-label="Testo della richiesta da copiare" rows="4" readonly></textarea>
-        <button id="copy-request" type="button">Copia il testo</button>
-        <span id="copy-result" role="status"></span>
-      </details>
       <a class="call" href="tel:+390964368776">Oppure chiama lo 0964 368776</a>
       <p class="port">Porto delle Grazie · Roccella Ionica</p>
     </div>
@@ -159,13 +151,21 @@
   </dialog>
   <div id="announcement" class="sr" role="status"></div>
   <dialog id="request-info" aria-labelledby="request-title" aria-describedby="request-summary request-text">
-    <div class="dialog-body">
-      <h2 id="request-title">Attendi la nostra <em>conferma</em></h2>
+    <form class="dialog-body" id="send-request" method="dialog" novalidate>
+      <h2 id="request-title" tabindex="-1" autofocus><span>Attendi la nostra</span> <em>conferma</em></h2>
       <p id="request-summary"></p>
       <p id="request-text"><span id="request-step"></span> Il tavolo è riservato solo dopo la conferma di Sciabaka.</p>
-      <button id="proceed" class="primary" type="button" autofocus></button>
+      <div id="reply-field" hidden>
+        <label for="reply">La tua email</label>
+        <input class="control" id="reply" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="nome@esempio.it" aria-describedby="reply-error" required disabled>
+        <small class="error" id="reply-error" role="alert"></small>
+        <input type="text" name="_honey" id="website" autocomplete="off" tabindex="-1" hidden>
+        <p class="hint"><a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> inoltra i dati a Sciabaka e li conserva per 30 giorni.</p>
+      </div>
+      <p id="send-error" role="alert"></p>
+      <button id="proceed" class="primary" type="submit"></button>
       <button id="edit-request" type="button">Modifica la richiesta</button>
-    </div>
+    </form>
   </dialog>
 </body>
 </html>
