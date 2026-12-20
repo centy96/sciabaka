@@ -72,8 +72,8 @@ body {overflow-x:clip}
   width:100%;max-width:790px;
 }
 .photos {position:relative;aspect-ratio:1.066;width:100%;height:auto;overflow:hidden}
-.shot:first-child img {height:100%;-webkit-box-reflect:none;object-position:50% 82%}
-.shot:nth-child(2) img,.shot video {object-position:50% 43%}
+.shot.polpo img {height:100%;-webkit-box-reflect:none;object-position:50% 100%}
+.shot.seppia img,.shot video {object-position:50% 43%}
 .shot.spadellata img,.shot.spadellata video {object-position:50% 95%}
 /* Menù e video di cucina */
 #menu .menu-grid {grid-template-columns:44% 48%;align-items:center}
@@ -209,7 +209,6 @@ dialog:not(#album)::backdrop {background:#0d325384;backdrop-filter:blur(7px)}
 }
 /* Le texture e le code dei pesci possono superare il margine del foglio. */
 main {overflow:clip}
-.shot:first-child img {object-position:50% 100%}
 #dove-siamo::after {top:-12%;height:111%}
 footer::before,footer::after {
   height:100%;top:0;

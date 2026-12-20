@@ -229,7 +229,10 @@
   }
   for(const clip of clips){
     clip.addEventListener('playing',()=>clip.classList.add('ready'));
-    clip.addEventListener('ended',()=>clip.classList.remove('ready'));
+    // Passa al piatto successivo senza tornare alla copertina del video.
+    clip.addEventListener('ended',()=>{
+      if (!still && photoVisible && shots[current].contains(clip)) show(1);
+    });
   }
   function sync(){
     cancelAnimationFrame(animationId);
@@ -279,6 +282,7 @@
 
   // Riflessi sulla darsena nello scatto del polpo.
   const glints=select('.glints');
+  const polpo=glints.closest('.shot');
   const light=glints.getContext('2d');
   let gw,gh,points;
   const spark=document.createElement('canvas');
@@ -292,7 +296,7 @@
     gw=glints.clientWidth;gh=glints.clientHeight;
     glints.width=gw*ratio;glints.height=gh*ratio;
     light.setTransform(ratio,0,0,ratio,0,0);
-    const full=shots[0].querySelector("img").clientHeight;
+    const full=polpo.querySelector("img").clientHeight;
     const scale=Math.max(gw/1088,full/1344);
     points=Array.from({length:62},(_,i)=>[
       (gw-1088*scale)*.5+(i*193.37%1088)*scale,
@@ -322,7 +326,7 @@
       if(elapsed>=Number(shots[current].dataset.duration))show(1);
     }
     if(heroVisible && clock-drawn>.029){
-        if(current===0 && photoVisible)drawGlints(clock);
+      if(shots[current]===polpo && photoVisible)drawGlints(clock);
       drawn=clock;
     }
     animationId=requestAnimationFrame(tick);

@@ -124,9 +124,9 @@ h1,h2,h3 {font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:
 .photos:active {cursor:grabbing}
 .shot {overflow:hidden;visibility:hidden;pointer-events:none}
 .shot img,.shot video {display:block;object-fit:cover}
-.shot:first-child img {object-position:50% 100%;height:96%;-webkit-box-reflect:below -1px}
-.shot:first-child {background:#d7d9de}
-.shot:nth-child(2) img,.shot video {object-position:50% 37%}
+.shot.polpo img {object-position:50% 100%;height:96%;-webkit-box-reflect:below -1px}
+.shot.polpo {background:#d7d9de}
+.shot.seppia img,.shot video {object-position:50% 37%}
 .shot.current,.shot.out {visibility:visible}
 .shot.current {z-index:1}
 .shot video {opacity:0;transition:opacity .55s}
@@ -265,7 +265,7 @@ html.presented .hero *,html.presented .bar::after,html.presented .opening>*,html
   .menu-link .icon {margin-left:18px;width:26px}
   .sea-art {height:75px}
   .gallery {height:clamp(328px,100vw,720px)}
-  .shot:first-child img {height:100%;-webkit-box-reflect:none}
+  .shot.polpo img {height:100%;-webkit-box-reflect:none}
   .menu-grid {display:flex;flex-direction:column;gap:48px;max-width:520px;padding-block:64px 108px}
   .menu-list {width:100%}
   .menu-list p {line-height:1.55;max-width:24em}

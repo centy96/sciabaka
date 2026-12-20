@@ -7,11 +7,11 @@
   <meta name="description" content="Sciabaka, ristorante di mare al Porto delle Grazie di Roccella Ionica. Scopri i menù di colazione, ristorante e aperitivo e richiedi un tavolo.">
   <title>Sciabaka · Cucina di mare, vista porto</title>
   <link rel="icon" href="assets/icona.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="stile.css">
+  <link rel="stylesheet" href="stile.css?v=piatti">
   <link rel="stylesheet" href="prenota.css">
   <link rel="stylesheet" href="porto.css">
   <link rel="stylesheet" href="inchiostro.css">
-  <link rel="stylesheet" href="carta.css">
+  <link rel="stylesheet" href="carta.css?v=piatti">
   <script defer src="pennello.js"></script>
   <script>
     if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -20,7 +20,7 @@
     }
   </script>
   <script defer src="marea.js"></script>
-  <script defer src="pagina.js"></script>
+  <script defer src="pagina.js?v=piatti"></script>
 </head>
 <body id="inizio">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -63,7 +63,7 @@
 
 
   <div id="corrente" aria-hidden="true"></div>
-  <span id="gesti" hidden>Scorri orizzontalmente o usa le frecce della tastiera per cambiare foto. Tocca la foto o premi Spazio per fermare e riavviare il movimento.</span>
+  <span id="gesti" hidden>Scorri orizzontalmente o usa le frecce della tastiera per cambiare immagine. Tocca la galleria o premi Spazio per fermare e riavviare il movimento.</span>
   <main id="contenuto">
     <section class="arrival" aria-labelledby="titolo" aria-roledescription="galleria" aria-describedby="gesti" aria-keyshortcuts="ArrowLeft ArrowRight Space" tabindex="0">
       <div class="vistas">
@@ -128,7 +128,7 @@
         <div class="intro">
           <p class="eyebrow">La cucina di Sciabaka</p>
           <h2 id="titolo-cucina">Dal mare<br><em>al piatto.</em></h2>
-          <p class="lead">Il polpo lo serviamo con crema di ceci al lime, cipolla alla cenere, pane al rosmarino e salvia verde.</p>
+          <p class="lead">La seppia arrosto arriva su un letto di bieta e patate, con sedano rapa, salsa verde e un crostone.</p>
           <div class="actions-hero">
             <a class="button menu-link" href="#menu">Scopri i menù <svg class="icon" aria-hidden="true"><use href="#freccia-lunga"/></svg></a>
           </div>
@@ -136,17 +136,17 @@
       </div>
       <div class="gallery" role="region" aria-label="I piatti di Sciabaka" aria-roledescription="galleria" aria-describedby="gesti" aria-keyshortcuts="ArrowLeft ArrowRight Space" tabindex="0">
         <div class="photos">
-          <figure class="shot current" data-duration="9900">
-            <img src="assets/polpo.jpg" loading="lazy" width="1088" height="1344" alt="Polpo e crema di ceci con le barche del porto sullo sfondo">
-            <canvas class="glints" aria-hidden="true"></canvas>
-          </figure>
-          <figure class="shot" data-duration="7800" data-nota="La seppia arrosto arriva su un letto di bieta e patate, con sedano rapa, salsa verde e un crostone." aria-hidden="true">
+          <figure class="shot seppia current" data-duration="7800">
             <img src="assets/seppia.jpg" width="720" height="1280" alt="Seppia arrosto, bieta e patate con un crostone sul piatto verde acqua">
-            <video muted playsinline preload="none" src="assets/seppia.mp4" aria-hidden="true"></video>
+            <video muted playsinline preload="metadata" src="assets/seppia.mp4" aria-hidden="true"></video>
           </figure>
           <figure class="shot spadellata" data-duration="9200" data-nota="Facciamo saltare le cozze in padella. Tieni da parte un po’ di pane per la scarpetta." aria-hidden="true">
             <img src="assets/cozze.jpg" width="720" height="1280" alt="Le cozze saltano in padella tra le nuvole di vapore">
             <video id="cozze" width="720" height="1280" muted playsinline preload="none" src="assets/cozze.mp4" aria-hidden="true"></video>
+          </figure>
+          <figure class="shot polpo" data-duration="9900" data-nota="Il polpo lo serviamo con crema di ceci al lime, cipolla alla cenere, pane al rosmarino e salvia verde." aria-hidden="true">
+            <img src="assets/polpo.jpg" loading="lazy" width="1088" height="1344" alt="Polpo e crema di ceci con le barche del porto sullo sfondo">
+            <canvas class="glints" aria-hidden="true"></canvas>
           </figure>
         </div>
 
