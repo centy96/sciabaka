@@ -46,11 +46,61 @@
   window.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(()=>{markSection();busy=false;})}},{passive:true});
   window.addEventListener('resize',markSection);
   markSection();
-  // Anche i vecchi segnalibri che aprivano il modulo nella home restano validi.
-  if(location.hash === '#prenota') {
-    location.replace(select('[data-book]').href + location.search);
-    return;
+  // La prenotazione interna funziona anche quando l'host serve una sola pagina.
+  const booking = select('#prenota');
+  let returnPoint;
+  function openBooking() {
+    if (booking.open) return;
+    returnPoint = history.state?.sciabakaBooking;
+    setNavigation(false);
+    booking.showModal();
+    booking.scrollTop = 0;
   }
+  function syncBooking() {
+    if (location.hash === '#prenota') return openBooking();
+    if (booking.open) {
+      for (const id of ['#calendar-dialog', '#time-dialog', '#request-info']) {
+        const step = select(id);
+        if (step.open) step.close();
+      }
+      booking.close();
+    }
+    // Il browser può riportare al titolo della sezione dopo popstate.
+    const point = returnPoint;
+    returnPoint = null;
+    if (point) requestAnimationFrame(() => {
+      if (!booking.open && location.hash === point.hash) scrollTo({top:point.y, behavior:'instant'});
+    });
+  }
+  for (const link of document.querySelectorAll('[data-book]')) {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== '#prenota') {
+        try {
+          const point = {hash:location.hash, y:scrollY};
+          history.pushState({sciabakaBooking:point}, '', '#prenota');
+        } catch {
+          // Alcune anteprime incorporate bloccano le modifiche alla cronologia.
+        }
+      }
+      openBooking();
+    });
+  }
+  select('#chiudi').addEventListener('click', () => booking.close());
+  booking.addEventListener('click', event => {
+    if (event.target === booking) booking.close();
+  });
+  booking.addEventListener('close', () => {
+    if (booking.open || location.hash !== '#prenota') return;
+    // Per un accesso diretto, chiudere il modulo lascia il visitatore sul sito.
+    if (history.state?.sciabakaBooking && history.length > 1) history.back();
+    else history.replaceState(history.state, '', location.href.split('#')[0]);
+  });
+  window.addEventListener('popstate', syncBooking);
+  window.addEventListener('hashchange', syncBooking);
+  syncBooking();
+
   // Una sola regia per lo scorrimento, il tempo dei piatti e la pausa.
   const root=document.documentElement;
   const hero=select('.hero');
@@ -260,7 +310,7 @@
     vistas[viewIndex].style.transform='scale('+(1+part*.063)+')';
   }
 
-  const mediaDialogOpen=()=>album.open || nav.classList.contains('visible');
+  const mediaDialogOpen=()=>album.open || booking.open || nav.classList.contains('visible');
   let heroVisible=false,photoVisible=false;
   let still=reduce.matches;
   let current=0,elapsed=0,clock=0,previousFrame=0,animationId;
@@ -442,6 +492,7 @@
   observerSize.observe(glints);
   const state=new MutationObserver(sync);
   state.observe(album,{attributes:true,attributeFilter:['open']});
+  state.observe(booking,{attributes:true,attributeFilter:['open']});
   state.observe(nav,{attributes:true,attributeFilter:['class']});
   reduce.addEventListener('change',()=>setMotion(reduce.matches));
   document.addEventListener('visibilitychange',sync);
