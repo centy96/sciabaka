@@ -9,9 +9,14 @@
   <meta property="og:title" content="Prenota un tavolo da Sciabaka">
   <meta property="og:description" content="Porto delle Grazie · Roccella Ionica">
   <link rel="icon" href="../assets/icona.svg" type="image/svg+xml">
+  <link rel="preload" as="image" type="image/webp" href="../assets/sciabaka.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="../assets/acquerello.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="../assets/banco.webp" fetchpriority="high">
   <link rel="stylesheet" href="../stile.css">
   <link rel="stylesheet" href="../prenota.css?v=2">
-  <link rel="stylesheet" href="pagina.css">
+  <link rel="stylesheet" href="pagina.css?v=foto1">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/cormorant.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/cormorant-italic.woff2">
   <script defer src="../prenota.js?v=2"></script>
 </head>
 <body>
@@ -50,7 +55,7 @@
   <main id="prenota" aria-labelledby="titolo-prenota">
     <div class="sheet">
       <a class="home" href="../#inizio" aria-label="Vai alla home di Sciabaka">
-        <img src="../assets/sciabaka.png" alt="Sciabaka" width="862" height="361">
+        <img src="../assets/sciabaka.webp" alt="Sciabaka" width="862" height="361">
       </a>
       <h1 id="titolo-prenota">Prenota <em>un tavolo</em></h1>
       <noscript><p>Per prenotare senza JavaScript, chiamaci allo <a href="tel:+390964368776">0964 368776</a>.</p><style>#booking{display:none}</style></noscript>

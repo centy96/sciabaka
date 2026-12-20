@@ -80,22 +80,28 @@
       float alpha=.47*smoothstep(-.05,.013,d)+.53*smoothstep(-.006,.008,d);
       fragColor=vec4(max(col,vec3(.02)),alpha);
     }`;
-  function pigment() {
-    // Un PNG locale senza origine condivisa usa la versione Canvas qui sotto.
+  async function pigment() {
+    // Una texture locale senza origine condivisa usa la versione Canvas qui sotto.
     if(location.protocol==='file:' && !wash.src.startsWith('data:'))return null;
     const gl=sea.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:false,depth:false,stencil:false});
     if(!gl)return null;
+    const parallel=gl.getExtension('KHR_parallel_shader_compile');
     const program=gl.createProgram();
     function attach(type,code){
       const shader=gl.createShader(type);
       gl.shaderSource(shader,code);
       gl.compileShader(shader);
-      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
       gl.attachShader(program,shader);
     }
     attach(gl.VERTEX_SHADER,vertex);
     attach(gl.FRAGMENT_SHADER,fragment);
     gl.linkProgram(program);
+    // Lascia che il browser disegni il logo durante la compilazione.
+    if(parallel){
+      while(!gl.getProgramParameter(program,parallel.COMPLETION_STATUS_KHR) && !gl.isContextLost()){
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+      }
+    }
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     const uniforms={};
@@ -407,10 +413,14 @@
     return {layout,launch,draw};
   }
   async function start(){
+    const opening = root.classList.contains('prelude');
+    const first = opening && Promise.allSettled([
+      $('#terrazza').decode(), monogram.querySelector('img').decode(), document.fonts.ready
+    ]);
     await Promise.all([wash.decode(),sheet.decode()]);
     sprites=shapes.map(sprite);
     let background=null, canvas=sea;
-    try{background=pigment();}catch(e){console.warn('Acquerello in modalità Canvas',e.message);}
+    try{background=await pigment();}catch(e){console.warn('Acquerello in modalità Canvas',e.message);}
     if(!background){
       canvas=sea.cloneNode(false);sea.replaceWith(canvas);
       background=paper(canvas);
@@ -419,14 +429,18 @@
     let released=false;
     const visible=new Set([water]);
     let frame=0,stamp=0,clock=0,dirty=true;
-    let begin=root.classList.contains('prelude')?performance.now():null;
+    let begin=null;
     const pause=()=>reduce.matches || root.classList.contains('still');
     const fit=()=>{
       for(const c of [canvas,shoal]){
         const w=c.clientWidth,h=c.clientHeight;
         const maxPixels=c===canvas?1300000:2200000;
         const d=Math.min(2,window.devicePixelRatio || 1,Math.sqrt(maxPixels/Math.max(1,w*h)));
-        c.width=Math.floor(w*d);c.height=Math.floor(h*d);
+        // Il primo ResizeObserver può ripetere le stesse misure dopo il disegno.
+        // Riassegnarle cancellerebbe il fotogramma e riallocherebbe il buffer.
+        const width=Math.floor(w*d),height=Math.floor(h*d);
+        if(c.width!==width)c.width=width;
+        if(c.height!==height)c.height=height;
       }
       stream.layout();
       released=false;
@@ -488,6 +502,14 @@
       $('.skip-opening').focus({preventScroll:true});
       sync();
     }
+    fit();
+    // Disegna il primo fotogramma durante lo scaricamento, prima di avviare il tempo
+    // dell'intro. Nessuna attesa supplementare sui link diretti.
+    if (opening && root.classList.contains('prelude')) {
+      background(0,0,.5);
+      await Promise.race([first,window.introSkipped,new Promise(resolve=>setTimeout(resolve,2400))]);
+      if(root.classList.contains('prelude'))begin=performance.now();
+    }
     const visibility=new IntersectionObserver(entries=>{
       for(const e of entries){
         if(e.isIntersecting)visible.add(e.target);
@@ -522,8 +544,9 @@
       canvas=sea.cloneNode(false);sea.replaceWith(canvas);
       background=paper(canvas);fit();sync();
     });
-    fit();sync();
+    sync();
     clearTimeout(window.introSafety);
   }
-  start().catch(()=>root.classList.remove('prelude'));
+  start().catch(()=>root.classList.remove('prelude'))
+    .finally(()=>window.dispatchEvent(new Event('intro-ready')));
 })();

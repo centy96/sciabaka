@@ -7,20 +7,47 @@
   <meta name="description" content="Sciabaka, ristorante di mare al Porto delle Grazie di Roccella Ionica. Scopri i menù di colazione, ristorante e aperitivo e richiedi un tavolo.">
   <title>Sciabaka · Cucina di mare, vista porto</title>
   <link rel="icon" href="assets/icona.svg" type="image/svg+xml">
+  <link rel="preload" as="image" type="image/webp" href="assets/sciabaka.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/acquerello.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/banco.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/terrazza.webp" fetchpriority="high">
   <link rel="stylesheet" href="stile.css?v=piatti">
   <link rel="stylesheet" href="prenota.css">
   <link rel="stylesheet" href="porto.css">
   <link rel="stylesheet" href="inchiostro.css">
   <link rel="stylesheet" href="carta.css?v=piatti">
+  <link rel="stylesheet" href="anteprime.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/cormorant.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/cormorant-italic.woff2">
   <script defer src="pennello.js"></script>
   <script>
     if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('prelude');
-      window.introSafety = setTimeout(() => document.documentElement.classList.remove('prelude'), 5000);
+      // La pagina resta navigabile anche se la rete rallenta durante l’apertura.
+      let resume;
+      window.introSkipped = new Promise(resolve => { resume = resolve; });
+      const earlySkip = event => {
+        if (window.replayIntro || !document.documentElement.classList.contains('prelude')) return;
+        if (event.type === 'click' && !event.target.closest('.skip-opening')) return;
+        if (event.type === 'keydown' && !['Escape','Tab','ArrowDown','PageDown',' '].includes(event.key)) return;
+        if (event.type === 'scroll' && scrollY <= 16) return;
+        document.documentElement.classList.remove('prelude');
+        resume();
+      };
+      const stopWaiting = () => {
+        for (const type of ['scroll','click','keydown']) window.removeEventListener(type, earlySkip);
+      };
+      for (const type of ['scroll','click','keydown']) window.addEventListener(type, earlySkip, {passive:true});
+      window.addEventListener('intro-ready', stopWaiting, {once:true});
+      window.introSafety = setTimeout(() => {
+        stopWaiting();
+        document.documentElement.classList.remove('prelude');
+        resume();
+      }, 5000);
     }
   </script>
-  <script defer src="marea.js"></script>
-  <script defer src="pagina.js?v=piatti"></script>
+  <script defer src="marea.js?v=foto1"></script>
+  <script defer src="pagina.js?v=foto1"></script>
 </head>
 <body id="inizio">
   <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -43,7 +70,7 @@
 
   <header class="masthead">
     <div class="wrap bar">
-      <a class="brand" href="#inizio" aria-label="Sciabaka, inizio pagina"><img width="862" height="361" src="assets/sciabaka.png" alt="Sciabaka"></a>
+      <a class="brand" href="#inizio" aria-label="Sciabaka, inizio pagina"><img width="862" height="361" src="assets/sciabaka.webp" alt="Sciabaka"></a>
       <nav id="nav" aria-label="Navigazione principale">
         <a href="#ristorante">Il ristorante</a>
         <a href="#pescato">Il pescato</a>
@@ -67,18 +94,18 @@
   <main id="contenuto">
     <section class="arrival" aria-labelledby="titolo" aria-roledescription="galleria" aria-describedby="gesti" aria-keyshortcuts="ArrowLeft ArrowRight Space" tabindex="0">
       <div class="vistas">
-        <img class="vista chosen" src="assets/terrazza.jpg" id="terrazza" data-view="La terrazza" fetchpriority="high" width="2560" height="1707" alt="I tavoli di Sciabaka sul molo, davanti alle barche ormeggiate">
-        <img class="vista" src="assets/veranda.jpg" id="veranda" data-view="La veranda" fetchpriority="low" width="2560" height="1707" alt="La veranda bianca del ristorante tra le palme e la pineta" aria-hidden="true">
-        <img class="vista" src="assets/porto.jpg" id="porto" data-view="La darsena" fetchpriority="low" width="2560" height="1707" alt="Le vele in darsena e il profilo di Roccella in lontananza" aria-hidden="true">
+        <img decoding="async" class="vista chosen" src="assets/terrazza.webp" data-full="assets/terrazza.jpg" id="terrazza" data-view="La terrazza" fetchpriority="high" width="2560" height="1707" alt="I tavoli di Sciabaka sul molo, davanti alle barche ormeggiate">
+        <img decoding="async" class="vista" src="assets/veranda.webp" data-full="assets/veranda.jpg" id="veranda" data-view="La veranda" fetchpriority="low" width="2560" height="1707" alt="La veranda bianca del ristorante tra le palme e la pineta" aria-hidden="true">
+        <img decoding="async" class="vista" src="assets/porto.webp" data-full="assets/porto.jpg" id="porto" data-view="La darsena" fetchpriority="low" width="2560" height="1707" alt="Le vele in darsena e il profilo di Roccella in lontananza" aria-hidden="true">
       </div>
-      <img hidden id="wash" alt="" src="assets/acquerello.png" fetchpriority="high">
-      <img hidden id="shoal" alt="" src="assets/banco.png" fetchpriority="high">
+      <img hidden id="wash" alt="" src="assets/acquerello.webp" fetchpriority="high">
+      <img hidden id="shoal" alt="" src="assets/banco.webp" fetchpriority="high">
       <div class="watercolor" aria-hidden="true">
         <canvas id="tide"></canvas>
         <canvas id="fishes"></canvas>
       </div>
       <div class="signature" aria-hidden="true">
-        <img src="assets/sciabaka.png" alt="" width="862" height="361">
+        <img src="assets/sciabaka.webp" alt="" width="862" height="361">
         <p>Roccella Ionica</p>
       </div>
       <button type="button" class="skip-opening">Salta intro <svg class="icon" aria-hidden="true"><use href="#freccia"/></svg></button>
@@ -100,10 +127,10 @@
       </div>
       <div class="postcards">
         <button class="large-print print" data-photo="veranda" type="button" aria-label="Ingrandisci la veranda">
-          <img src="assets/veranda.jpg" loading="lazy" alt="La veranda di Sciabaka vista dal molo" width="2560" height="1707">
+          <img fetchpriority="low" decoding="async" src="assets/veranda.webp" loading="lazy" alt="La veranda di Sciabaka vista dal molo" width="2560" height="1707">
         </button>
         <button class="small-print print" data-photo="vele" type="button" aria-label="Ingrandisci lo scorcio sul molo">
-          <img src="assets/vele.jpg" id="vele" alt="Un oleandro in fiore davanti alle barche a vela" width="960" height="960" data-view="Lungo il molo" loading="lazy">
+          <img fetchpriority="low" decoding="async" src="assets/vele.webp" data-full="assets/vele.jpg" id="vele" alt="Un oleandro in fiore davanti alle barche a vela" width="960" height="960" data-view="Lungo il molo" loading="lazy">
         </button>
       </div>
     </section>
@@ -119,7 +146,7 @@
         </div>
       </div>
       <button class="catch-portrait" data-portrait="Gamberi dello Ionio" type="button" aria-label="Ingrandisci la foto dei gamberi" aria-haspopup="dialog" aria-controls="album">
-        <span class="catch-frame"><img id="gamberi" src="assets/gamberi.jpg" width="941" height="1671" alt="Gamberi freschi dello Ionio, dalle sfumature rosa e rosso corallo" loading="lazy" decoding="async"></span>
+        <span class="catch-frame"><img fetchpriority="low" id="gamberi" src="assets/gamberi.webp" data-full="assets/gamberi.jpg" width="941" height="1671" alt="Gamberi freschi dello Ionio, dalle sfumature rosa e rosso corallo" loading="lazy" decoding="async"></span>
       </button>
     </section>
 
@@ -137,15 +164,15 @@
       <div class="gallery" role="region" aria-label="I piatti di Sciabaka" aria-roledescription="galleria" aria-describedby="gesti" aria-keyshortcuts="ArrowLeft ArrowRight Space" tabindex="0">
         <div class="photos">
           <figure class="shot seppia current" data-duration="7800">
-            <img src="assets/seppia.jpg" width="720" height="1280" alt="Seppia arrosto, bieta e patate con un crostone sul piatto verde acqua">
-            <video muted playsinline preload="metadata" src="assets/seppia.mp4" aria-hidden="true"></video>
+            <img loading="lazy" fetchpriority="low" decoding="async" src="assets/seppia.webp" width="720" height="1280" alt="Seppia arrosto, bieta e patate con un crostone sul piatto verde acqua">
+            <video muted playsinline preload="none" src="assets/seppia.mp4" aria-hidden="true"></video>
           </figure>
           <figure class="shot spadellata" data-duration="9200" data-nota="Facciamo saltare le cozze in padella. Tieni da parte un po’ di pane per la scarpetta." aria-hidden="true">
-            <img src="assets/cozze.jpg" width="720" height="1280" alt="Le cozze saltano in padella tra le nuvole di vapore">
+            <img loading="lazy" fetchpriority="low" decoding="async" src="assets/cozze.webp" width="720" height="1280" alt="Le cozze saltano in padella tra le nuvole di vapore">
             <video id="cozze" width="720" height="1280" muted playsinline preload="none" src="assets/cozze.mp4" aria-hidden="true"></video>
           </figure>
           <figure class="shot polpo" data-duration="9900" data-nota="Il polpo lo serviamo con crema di ceci al lime, cipolla alla cenere, pane al rosmarino e salvia verde." aria-hidden="true">
-            <img src="assets/polpo.jpg" loading="lazy" width="1088" height="1344" alt="Polpo e crema di ceci con le barche del porto sullo sfondo">
+            <img fetchpriority="low" decoding="async" src="assets/polpo.webp" loading="lazy" width="1088" height="1344" alt="Polpo e crema di ceci con le barche del porto sullo sfondo">
             <canvas class="glints" aria-hidden="true"></canvas>
           </figure>
         </div>
@@ -174,7 +201,7 @@
         <div class="kitchen">
           <span id="descrizione-film" hidden>Lo chef di Sciabaka prepara il polpo con la crema di ceci.</span>
           <button class="cinema" data-video="il video dello chef" type="button" aria-label="Riproduci il video dello chef" aria-describedby="descrizione-film">
-            <video id="film" aria-hidden="true" preload="none" poster="assets/chef.jpg" muted playsinline loop src="assets/cucina.mp4"></video>
+            <video id="film" aria-hidden="true" preload="none" poster="assets/chef.webp" muted playsinline loop src="assets/cucina.mp4"></video>
           </button>
         </div>
       </div>
@@ -189,10 +216,10 @@
         <div class="aperitivo-scene">
           <button type="button" class="moment glass" data-video="il video dell’aperitivo" aria-label="Riproduci il video dell’aperitivo" aria-describedby="descrizione-aperitivo">
             <span id="descrizione-aperitivo" hidden>Le bollicine salgono fra i cubetti di ghiaccio in un bicchiere con una scorza di agrume.</span>
-            <video id="bicchiere" width="720" height="1280" muted playsinline loop preload="none" aria-hidden="true" poster="assets/aperitivo.jpg" src="assets/aperitivo.mp4"></video>
+            <video id="bicchiere" width="720" height="1280" muted playsinline loop preload="none" aria-hidden="true" poster="assets/aperitivo.webp" src="assets/aperitivo.mp4"></video>
           </button>
           <button type="button" class="moment plates" data-portrait="Gamberi croccanti" aria-label="Ingrandisci la foto dei gamberi croccanti" aria-haspopup="dialog" aria-controls="album">
-            <span class="porcelain"><img id="gamberi-croccanti" src="assets/gamberi-croccanti.jpg" width="941" height="1672" loading="lazy" decoding="async" alt="Tre piatti a mezzaluna con gamberi in crosta dorata e salse rosa e arancione"></span>
+            <span class="porcelain"><img fetchpriority="low" id="gamberi-croccanti" src="assets/gamberi-croccanti.webp" data-full="assets/gamberi-croccanti.jpg" width="941" height="1672" loading="lazy" decoding="async" alt="Tre piatti a mezzaluna con gamberi in crosta dorata e salse rosa e arancione"></span>
           </button>
         </div>
         <div class="aperitivo-copy">
@@ -224,7 +251,7 @@
       </div>
       <figure class="aerial">
         <button class="print" type="button" data-photo="panorama" aria-label="Ingrandisci la veduta aerea del porto">
-          <img src="assets/panorama.jpg" id="panorama" alt="Il Porto delle Grazie dall’alto, tra la pineta di Roccella e lo Ionio" width="1104" height="798" data-view="Il porto dall’alto" loading="lazy">
+          <img fetchpriority="low" decoding="async" src="assets/panorama.webp" data-full="assets/panorama.jpg" id="panorama" alt="Il Porto delle Grazie dall’alto, tra la pineta di Roccella e lo Ionio" width="1104" height="798" data-view="Il porto dall’alto" loading="lazy">
         </button>
         <figcaption>Porto delle Grazie, Roccella Ionica</figcaption>
       </figure>
@@ -232,7 +259,7 @@
   </main>
 
   <dialog id="album" aria-label="Fotografie del ristorante e del porto">
-    <img class="album-logo" src="assets/sciabaka.png" alt="Sciabaka" width="862" height="361">
+    <img class="album-logo" src="assets/sciabaka.webp" alt="Sciabaka" width="862" height="361">
     <button class="close-album" type="button" aria-label="Chiudi le fotografie" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     <div class="enlargement"><img alt=""></div>
     <div class="album-bar bearings">
@@ -257,7 +284,7 @@
         </address>
       </div>
       <div class="foot">
-        <img src="assets/sciabaka.png" width="862" height="361" alt="Sciabaka">
+        <img src="assets/sciabaka.webp" width="862" height="361" alt="Sciabaka">
         <a href="https://www.instagram.com/sciabaka/" class="social" aria-label="Sciabaka su Instagram" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#insta"/></svg></a>
         <button class="replay" type="button" hidden>Rivedi l’intro</button>
         <a href="#inizio" class="top">Torna su <svg class="icon" aria-hidden="true"><use href="#freccia"/></svg></a>

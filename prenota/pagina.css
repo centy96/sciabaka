@@ -1,8 +1,8 @@
 :root {
   --ink:#102b4d;--sea:#102d53;--blue:#346894;--muted:#48627a;
   --line:#b3c5d2;--paper:#fdfaf2;--gold:#b7d5f0;
-  --wash:url("../assets/acquerello.png");
-  --fish:url("../assets/banco.png");
+  --wash:url("../assets/acquerello.webp");
+  --fish:url("../assets/banco.webp");
   scroll-padding:16px;scroll-behavior:auto;
 }
 body {

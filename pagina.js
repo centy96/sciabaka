@@ -81,6 +81,60 @@
     const video=button.querySelector('video');
     movies.set(button,{video,visible:false,stopped:reduce.matches});
   }
+  // Una sola decodifica per elemento. Con risparmio dati si prepara solo la zona vicina.
+  const economical = navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType);
+  const ready = new WeakMap();
+  const decoded = new WeakSet();
+  function prepare(image) {
+    if (!ready.has(image)) {
+      image.loading = 'eager';
+      const task = image.decode().catch(() => {
+        if (!image.dataset.full) return false;
+        image.src = image.dataset.full;
+        return image.decode().then(()=>true);
+      }).then(result => {
+        if (result === false) return false;
+        decoded.add(image);
+        return true;
+      }).catch(() => false);
+      ready.set(image,task);
+    }
+    return ready.get(image);
+  }
+  const pictures = [...document.querySelectorAll('main img[decoding="async"]')];
+  const nearby = new IntersectionObserver(entries=>{
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      nearby.unobserve(target);
+      prepare(target);
+    }
+  }, {rootMargin:'850px 0px'});
+  for (const image of pictures) nearby.observe(image);
+
+  // Anticipa le foto durante l’acquerello, senza farle competere con la copertina.
+  const openingReady = prepare(select('#terrazza'));
+  if (!economical) {
+    openingReady.then(async () => {
+      const remaining = pictures.filter(image=>!ready.has(image));
+      // Due alla volta, seguendo l’ordine di lettura.
+      async function next() {
+        while (remaining.length) await prepare(remaining.shift());
+      }
+      await Promise.all([next(),next()]);
+    });
+    const ahead = new IntersectionObserver(entries=>{
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting || reduce.matches) continue;
+        ahead.unobserve(target);
+        target.preload = 'auto';
+      }
+    }, {rootMargin:'480px 0px'});
+    for (const video of document.querySelectorAll('button[data-video] video,.shot.current video')) ahead.observe(video);
+    clips.forEach((clip,i)=>{
+      const next = clips[i+1];
+      if (next) clip.addEventListener('playing',()=>{next.preload='auto';},{once:true});
+    });
+  }
   const keyframes={duration:920,easing:'cubic-bezier(.76,0,.16,1)'};
   // Una navigazione comune per le viste in copertina e le fotografie ingrandite.
   function navigate(area, step, controls) {
@@ -127,13 +181,29 @@
   let previousView=null, wipe=null;
   const interval=9400;
   const twoDigits=n=>String(n).padStart(2,'0');
+  // Mantieni visibile l'anteprima finché il file originale non è pronto.
+  let printVersion = 0;
+  async function enlarge(source, label) {
+    const version = ++printVersion;
+    if (!decoded.has(source)) await prepare(source);
+    if (version !== printVersion) return;
+    print.alt = source.alt;
+    print.src = source.currentSrc || source.src;
+    albumText.textContent = label;
+    if (!still) print.animate([{opacity:.42},{opacity:1}],{duration:420,easing:'ease-out'});
+    if (!source.dataset.full || source.getAttribute('src') === source.dataset.full) return;
+    const full = new Image();
+    full.src = source.dataset.full;
+    try {
+      await full.decode();
+      if (version === printVersion && album.open) print.src = full.src;
+    } catch { /* La copia leggera resta visibile anche se manca l'originale. */ }
+  }
+  album.addEventListener('close',()=>{printVersion++;});
   function showPrint(index) {
     photoIndex=(index+collection.length)%collection.length;
     const source=collection[photoIndex];
-    print.alt=source.alt;
-    print.src=source.src;
-    albumText.textContent=twoDigits(photoIndex+1)+' · '+source.dataset.view;
-    if(!still) print.animate([{opacity:.42},{opacity:1}],{duration:420,easing:'ease-out'});
+    enlarge(source,twoDigits(photoIndex+1)+' · '+source.dataset.view);
   }
   const placeAlbumLabel=album.getAttribute('aria-label');
   function openAlbum(id) {
@@ -147,9 +217,7 @@
       const source=button.querySelector('img');
       album.classList.add('single');
       album.setAttribute('aria-label',button.dataset.portrait);
-      print.src=source.src;
-      print.alt=source.alt;
-      albumText.textContent=button.dataset.portrait;
+      enlarge(source,button.dataset.portrait);
       album.showModal();
     });
   });
@@ -164,11 +232,17 @@
     if(wipe){wipe.cancel();wipe=null;}
     if(previousView){previousView.classList.remove('leaving');previousView=null;}
   };
-  function changeView(step) {
+  let requestedView=0;
+  async function changeView(step) {
+    const request=++requestedView;
+    viewTime=0;
+    const index=(viewIndex+step+vistas.length)%vistas.length;
+    const to=vistas[index];
+    if (!decoded.has(to) && !await prepare(to)) return;
+    if (request!==requestedView) return;
     finishView();
     const from=vistas[viewIndex];
-    viewIndex=(viewIndex+step+vistas.length)%vistas.length;
-    const to=vistas[viewIndex];
+    viewIndex=index;
     from.classList.remove('chosen');
     from.setAttribute('aria-hidden','true');
     to.classList.add('chosen');
@@ -188,6 +262,7 @@
   }
   navigate(arrival,changeView);
   select('.replay').onclick=()=>{
+    requestedView++;
     if(viewIndex!==0)changeView(-viewIndex);
     vistas[0].style.transform='none';
     finishView();viewTime=0;
@@ -252,12 +327,18 @@
     if(transition){transition.cancel();transition=null;}
     if(outgoing){outgoing.classList.remove('out');outgoing=null;}
   }
-  function show(step){
+  let requestedShot=0;
+  async function show(step){
+    const request=++requestedShot;
+    elapsed=0;
+    const index=(current+step+shots.length)%shots.length;
+    const active=shots[index];
+    const poster=active.querySelector('img');
+    if (!decoded.has(poster) && !await prepare(poster) && !active.querySelector('video')) return;
+    if (request!==requestedShot) return;
     completeShot();
     const previous=shots[current];
-    current=(current+step+shots.length)%shots.length;
-    const active=shots[current];
-    elapsed=0;
+    current=index;
     previous.classList.remove('current');
     active.classList.add('current');
     previous.setAttribute('aria-hidden','true');
