@@ -46,25 +46,10 @@
   window.addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(()=>{markSection();busy=false;})}},{passive:true});
   window.addEventListener('resize',markSection);
   markSection();
-  // Il sito usa la pagina /prenota/. Da disco si apre il file locale.
-  const bookingLinks = document.querySelectorAll('[data-book]');
-  const dialog = select('dialog#prenota');
-  if (location.protocol === 'file:') {
-    for (const link of bookingLinks) link.href = dialog ? '#prenota' : 'prenota/index.html';
-    // Anteprima HTML in un solo file, utilizzabile anche senza cartelle accanto.
-    if (dialog) {
-      const openBooking = () => {
-        if (!dialog.open) dialog.showModal();
-        dialog.scrollTop = 0;
-      };
-      for (const link of bookingLinks) link.addEventListener('click', event => {
-        event.preventDefault();
-        openBooking();
-      });
-      if (location.hash === '#prenota') openBooking();
-      select('#chiudi').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    }
+  // Anche i vecchi segnalibri che aprivano il modulo nella home restano validi.
+  if(location.hash === '#prenota') {
+    location.replace(select('[data-book]').href + location.search);
+    return;
   }
   // Una sola regia per lo scorrimento, il tempo dei piatti e la pausa.
   const root=document.documentElement;
@@ -275,7 +260,7 @@
     vistas[viewIndex].style.transform='scale('+(1+part*.063)+')';
   }
 
-  const mediaDialogOpen=()=>dialog?.open || album.open || nav.classList.contains('visible');
+  const mediaDialogOpen=()=>album.open || nav.classList.contains('visible');
   let heroVisible=false,photoVisible=false;
   let still=reduce.matches;
   let current=0,elapsed=0,clock=0,previousFrame=0,animationId;
@@ -457,7 +442,6 @@
   observerSize.observe(glints);
   const state=new MutationObserver(sync);
   state.observe(album,{attributes:true,attributeFilter:['open']});
-  if(dialog)state.observe(dialog,{attributes:true,attributeFilter:['open']});
   state.observe(nav,{attributes:true,attributeFilter:['class']});
   reduce.addEventListener('change',()=>setMotion(reduce.matches));
   document.addEventListener('visibilitychange',sync);
