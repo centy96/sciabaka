@@ -78,12 +78,14 @@
       col-=vec3(.26,.17,.07)*line*(.72+a*.47);
       col-=vec3(.14,.08,.019)*flood*(.84+b*.28);
       float alpha=.47*smoothstep(-.05,.013,d)+.53*smoothstep(-.006,.008,d);
-      fragColor=vec4(max(col,vec3(.02)),alpha);
+      // Nel tratto trasparente sopra la foto anche il colore deve essere zero.
+      vec3 pigment=clamp(col,vec3(.02),vec3(1.));
+      fragColor=vec4(pigment*alpha,alpha);
     }`;
   async function pigment() {
     // Una texture locale senza origine condivisa usa la versione Canvas qui sotto.
     if(location.protocol==='file:' && !wash.src.startsWith('data:'))return null;
-    const gl=sea.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:false,depth:false,stencil:false});
+    const gl=sea.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:true,depth:false,stencil:false});
     if(!gl)return null;
     const parallel=gl.getExtension('KHR_parallel_shader_compile');
     const program=gl.createProgram();
