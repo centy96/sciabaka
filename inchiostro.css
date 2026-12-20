@@ -1,0 +1,113 @@
+/* Carta, inchiostro e pigmenti del mare */
+:root {
+  --ink:#102b4d;--sea:#102d53;--blue:#346894;--muted:#48627a;
+  --line:#b3c5d2;--paper:#fdfaf2;--gold:#b7d5f0;
+}
+.arrival {background:#a2cde1}
+.vistas {top:18%;height:82%}
+.vista {object-position:50% 40%}
+#terrazza {object-position:56% 55%}
+#veranda {object-position:61% 58%}
+#porto {object-position:25% 63%}
+.arrival::before {background:linear-gradient(180deg,transparent 63%,#102b4d12 73%,#102b4d54 100%)}
+.arrival::after {display:none}
+.arrival .opening {color:var(--ink);top:calc(var(--header) + 8.6%);pointer-events:none}
+.watercolor,.watercolor canvas {pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+.watercolor {z-index:-1;isolation:isolate}
+.watercolor:not(.painted) {background:linear-gradient(var(--paper) 0% 40%,transparent 55%)}
+.watercolor:not(.painted)::before {position:absolute;content:"";inset:0 20% 54% 0;background:var(--wash) left top/55% auto no-repeat;opacity:.46;mix-blend-mode:multiply;mask-image:linear-gradient(140deg,black,transparent 65%)}
+html.prelude .watercolor:not(.painted) {background-color:var(--paper)}
+#fishes {mix-blend-mode:multiply;filter:brightness(1.055)}
+.masthead,.masthead:not(.compact) .bar {color:var(--ink)}
+.bar .book,.discover {background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.discover {background:#092441ce;border-color:#fffdf6c4}
+.bar .book:hover,.discover:hover {background:var(--blue);color:white;border-color:var(--blue)}
+.masthead.compact,.masthead:has(.visible),.bar nav.visible {background:var(--paper);box-shadow:0 1px 0 #102b4d24}
+.brand img,.signature img {filter:brightness(0) saturate(100%) invert(14%) sepia(75%) saturate(799%) hue-rotate(178deg) brightness(89%) contrast(100%)}
+.bar nav a::after,.eyebrow::before,.coordinates i {background:var(--blue)}
+.opening h1,.coordinates {text-shadow:none;filter:none}
+.opening h1 {margin-block:1.55svh 2.45svh}
+.opening h1 em {color:#326694}
+.eyebrow {color:var(--blue)}
+.location-copy p:not(.eyebrow),.info-copy details p {color:#304f6a}
+.ocean {
+  background:radial-gradient(ellipse at 98% 20%,#2b6492ac,transparent 71%),
+    radial-gradient(ellipse at 25% 80%,#12385b,transparent 66%),#0a1f3a;
+}
+.ocean::before {opacity:.068;background:var(--wash) left center/100% auto no-repeat;filter:invert(1);mix-blend-mode:screen}
+.eyebrow::before {height:1px}
+.intro .lead {color:#e6edf2}
+.gallery {background:var(--ink)}
+.entry::before,.entry:last-child::after {background:#102b4d44}
+.menu-list,.restaurant,#menu,.arrival-info,.info-copy {position:relative}
+#menu,.restaurant,.arrival-info {isolation:isolate}
+#menu::before,.restaurant::before,.arrival-info::before,.sheet::before {
+  content:"";position:absolute;pointer-events:none;z-index:-1;opacity:.42;
+  background:var(--wash) left top/cover no-repeat;mix-blend-mode:multiply;
+  mask-image:radial-gradient(ellipse at left top,#000 0%,transparent 71%);
+}
+#menu::before {inset:auto 0 0 auto;width:min(56vw,850px);height:96%;transform:rotate(180deg)}
+.restaurant::before {width:58vw;height:100%;left:calc((100% - 100vw)/2);top:0;opacity:.6}
+.arrival-info::before {width:48vw;height:100%;left:calc((100% - 100vw)/2);bottom:0;transform:scaleY(-1)}
+#prenota .sheet {position:relative;isolation:isolate}
+.sheet::before {inset:0 0 auto auto;width:60%;height:190px;transform:scaleX(-1);opacity:.58}
+#prenota .control {background-color:#fffdf8b5}
+#booking .control:focus-within {box-shadow:0 0 0 2px #34689433;background:#fff}
+dialog::backdrop {background:#061a35b5}
+.primary:hover {background:var(--blue)}
+.counter button:hover:not(:disabled)::before,dialog:not(#album) button:not(.primary):not(:disabled):not([aria-pressed=true]):hover {background:#e2ecf6;border-color:#7895b4}
+.foot .replay {font-size:15px;min-height:44px}
+.foot button:hover {color:var(--gold)}
+.signature,.skip-opening {display:none}
+.prelude .signature {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;
+  position:absolute;inset:0;z-index:3;pointer-events:none;color:var(--ink);
+  animation:signature-in 1.45s var(--ease) backwards;
+}
+.signature img {width:clamp(185px,24vw,386px)}
+.signature p {font:500 clamp(10px,.87vw,16px)/1.4 var(--sans);text-transform:uppercase;letter-spacing:.39em;margin-left:.39em;animation:fade-up 1.08s .38s var(--ease) backwards}
+.prelude .skip-opening {
+  display:flex;align-items:center;gap:12px;min-height:44px;
+  position:fixed;right:var(--margin);bottom:max(28px,env(safe-area-inset-bottom));z-index:4;
+  color:var(--ink);font-weight:500;letter-spacing:.035em;font-size:14px;animation:fade-up .65s .15s var(--ease) backwards;
+}
+.skip-opening .icon {width:20px}
+html.prelude :is(.masthead,.opening,.discover) {visibility:hidden;pointer-events:none}
+html.prelude .arrival :is(.opening *,.discover) {animation:none!important}
+html.prelude .masthead {opacity:0}
+html:not(.prelude) .masthead {transition:opacity .68s var(--ease),background .45s var(--ease),box-shadow .45s}
+@keyframes signature-in {
+  0% {opacity:0;clip-path:ellipse(5% 45% at 25% 40%);transform:translateY(12px)}
+  60% {opacity:1}
+  100% {clip-path:ellipse(80% 75% at 42% 50%);transform:none}
+}
+@media(min-width:781px) and (min-aspect-ratio:17/10) {
+  .arrival .opening {top:calc(var(--header) + 7.3%)}
+  .opening h1 {font-size:min(7.7vw,12.7svh);margin-block:1.1svh 2svh}
+}
+@media(min-width:781px) and (max-aspect-ratio:6/5) {
+  .arrival .opening {top:21.5%}
+  .opening h1 {margin-block:22px}
+}
+@media(max-width:780px) {
+  .arrival .opening {top:calc(var(--header) + 7.8%)}
+  .opening h1 {margin-block:1.7svh 2.55svh}
+  .vistas {height:77%;top:23%}
+  .restaurant::before {width:90vw;height:410px;left:auto;right:calc((100% - 100vw)/2);transform:scaleX(-1)}
+  .foot {gap:18px;flex-wrap:wrap}
+  .foot .replay {order:4;flex-basis:100%;text-align:left}
+  .foot img {width:84px}
+}
+@media(max-width:780px) and (max-height:730px) {
+  .arrival .opening {top:calc(var(--header) + 6.8%)}
+  .opening h1 {font-size:min(14.55vw,8.35svh);margin-block:10px 15px}
+}
+@media(max-width:370px) {
+  #titolo-menu {font-size:13.6vw}
+  .foot {gap:12px}
+  .foot .top,.foot .replay {font-size:14px}
+  .foot img {width:78px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .replay {display:none}
+}

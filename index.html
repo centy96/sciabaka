@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fdfaf2">
+  <meta name="description" content="Sciabaka, ristorante di mare al Porto delle Grazie di Roccella Ionica. Scopri i menù di colazione, ristorante e aperitivo e richiedi un tavolo.">
+  <title>Sciabaka · Cucina di mare, vista porto</title>
+  <link rel="icon" href="assets/icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stile.css">
+  <link rel="stylesheet" href="prenota.css">
+  <link rel="stylesheet" href="porto.css">
+  <link rel="stylesheet" href="inchiostro.css">
+  <link rel="stylesheet" href="carta.css">
+  <script defer src="pennello.js"></script>
+  <script>
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('prelude');
+      window.introSafety = setTimeout(() => document.documentElement.classList.remove('prelude'), 5000);
+    }
+  </script>
+  <script defer src="marea.js"></script>
+  <script defer src="pagina.js"></script>
+</head>
+<body id="inizio">
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="inchiostroBlu" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2.95 0 0 2.85 0"/>
+      </filter>
+      <clipPath id="assaggi" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00106269926 .00059808612)" d="M76 448 C79 352 115 270 182 210 C251 147 364 102 465 102 C570 102 670 148 736 215 C798 277 833 354 839 441 C844 518 820 590 766 596 C728 600 677 561 594 536 C464 493 347 494 220 536 C179 549 135 559 106 533 Q76 510 76 448Z
+          M65 928 C66 840 100 748 155 692 L125 683 Q116 681 114 672 L114 662 L140 644 Q149 637 204 646 C285 587 371 556 457 558 C585 559 709 630 782 744 C822 807 848 876 846 950 C845 1008 824 1073 771 1078 C738 1080 681 1043 605 1015 C487 969 379 966 204 1019 C116 1047 65 1016 65 928Z"/>
+      </clipPath>
+    </defs>
+    <symbol id="freccia" viewBox="0 0 24 24"><path d="M1 12H23m-7-7 7 7-7 7"/></symbol>
+    <symbol id="mappa" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12s-8-6.7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.85"/></symbol>
+    <symbol id="insta" viewBox="0 0 24 24"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.5" r="1.2" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="telefono" viewBox="0 0 24 24"><path d="M4.6 3.2 8 2.6c.6-.1 1 .2 1.2.7l1.5 4c.1.4 0 .9-.3 1.2l-2 2c1.3 2.5 3.1 4.3 5.5 5.5l2.1-2c.3-.3.7-.4 1.1-.2l3.9 1.4c.6.2.9.7.8 1.3l-.5 3.3c-.2 1.2-1.6 2.1-3 1.9C9.8 20.5 3.5 14.2 2.6 6c-.2-1.3.8-2.6 2-2.8Z"/></symbol>
+    <symbol id="freccia-lunga" viewBox="0 0 41 18"><path d="M1 9h38M31 1l8 8-8 8"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#inizio" aria-label="Sciabaka, inizio pagina"><img width="862" height="361" src="assets/sciabaka.png" alt="Sciabaka"></a>
+      <nav id="nav" aria-label="Navigazione principale">
+        <a href="#ristorante">Il ristorante</a>
+        <a href="#pescato">Il pescato</a>
+        <a href="#cucina">La cucina</a>
+        <a href="#menu">I menù</a>
+        <a href="#aperitivo">Aperitivo</a>
+        <a href="#dove-siamo">Dove siamo</a>
+        <a class="mobile-social" href="https://www.instagram.com/sciabaka/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#insta"/></svg> @sciabaka</a>
+      </nav>
+      <div class="bar-actions">
+        <a class="social" aria-label="Sciabaka su Instagram" href="https://www.instagram.com/sciabaka/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#insta"/></svg></a>
+        <a href="prenota/" class="button book" data-book>Prenota<span class="extended"> un tavolo</span><svg class="icon diagonal" aria-hidden="true"><use href="#freccia"/></svg></a>
+        <button class="toggle" hidden aria-label="Apri la navigazione" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+
+  <div id="corrente" aria-hidden="true"></div>
+  <span id="gesti" hidden>Scorri orizzontalmente o usa le frecce della tastiera per cambiare foto. Tocca la foto o premi Spazio per fermare e riavviare il movimento.</span>
+  <main id="contenuto">
+    <section class="arrival" aria-labelledby="titolo" aria-roledescription="galleria" aria-describedby="gesti" aria-keyshortcuts="ArrowLeft ArrowRight Space" tabindex="0">
+      <div class="vistas">
+        <img class="vista chosen" src="assets/terrazza.jpg" id="terrazza" data-view="La terrazza" fetchpriority="high" width="2560" height="1707" alt="I tavoli di Sciabaka sul molo, davanti alle barche ormeggiate">
+        <img class="vista" src="assets/veranda.jpg" id="veranda" data-view="La veranda" fetchpriority="low" width="2560" height="1707" alt="La veranda bianca del ristorante tra le palme e la pineta" aria-hidden="true">
+        <img class="vista" src="assets/porto.jpg" id="porto" data-view="La darsena" fetchpriority="low" width="2560" height="1707" alt="Le vele in darsena e il profilo di Roccella in lontananza" aria-hidden="true">
+      </div>
+      <img hidden id="wash" alt="" src="assets/acquerello.png" fetchpriority="high">
+      <img hidden id="shoal" alt="" src="assets/banco.png" fetchpriority="high">
+      <div class="watercolor" aria-hidden="true">
+        <canvas id="tide"></canvas>
+        <canvas id="fishes"></canvas>
+      </div>
+      <div class="signature" aria-hidden="true">
+        <img src="assets/sciabaka.png" alt="" width="862" height="361">
+        <p>Roccella Ionica</p>
+      </div>
+      <button type="button" class="skip-opening">Salta intro <svg class="icon" aria-hidden="true"><use href="#freccia"/></svg></button>
+      <div class="opening">
+        <h1 id="titolo"><span><span>Cucina di mare,</span></span> <span><em>vista porto.</em></span></h1>
+        <p class="coordinates">Porto delle Grazie <i></i> Roccella Ionica</p>
+      </div>
+      <a class="button discover" href="#menu">Scopri i menù <svg class="icon" aria-hidden="true"><use href="#freccia-lunga"/></svg></a>
+      <div class="shore" aria-hidden="true"></div>
+    </section>
+
+    <section id="ristorante" class="restaurant wrap" aria-labelledby="titolo-ristorante">
+      <div class="location-copy">
+        <p class="eyebrow">Il ristorante</p>
+        <h2 id="titolo-ristorante">Tra la pineta<br>e <em>le barche.</em></h2>
+        <p>Ci trovi sul molo del Porto delle Grazie, a Roccella Ionica. Alle spalle della veranda ci sono i pini. Davanti, i tavoli all’aperto e le barche a pochi passi.</p>
+        <p>Vieni per il primo caffè della giornata o fermati per un aperitivo mentre rientrano le vele.</p>
+        <button type="button" class="album-link text-link" data-photo="veranda">Guarda le 5 foto</button>
+      </div>
+      <div class="postcards">
+        <button class="large-print print" data-photo="veranda" type="button" aria-label="Ingrandisci la veranda">
+          <img src="assets/veranda.jpg" loading="lazy" alt="La veranda di Sciabaka vista dal molo" width="2560" height="1707">
+        </button>
+        <button class="small-print print" data-photo="vele" type="button" aria-label="Ingrandisci lo scorcio sul molo">
+          <img src="assets/vele.jpg" id="vele" alt="Un oleandro in fiore davanti alle barche a vela" width="960" height="960" data-view="Lungo il molo" loading="lazy">
+        </button>
+      </div>
+    </section>
+
+    <section id="pescato" aria-labelledby="titolo-pescato">
+      <div class="wrap catch-inner">
+        <div class="catch-copy">
+          <p class="eyebrow">Roccella Ionica</p>
+          <h2 id="titolo-pescato">Il pescato fresco<br><em>del nostro mare.</em></h2>
+          <p>Dei gamberi dello Ionio ci piace la dolcezza della polpa, con quella punta di sale che resta sul palato.</p>
+          <p>Il pescato cambia con le stagioni. Al tavolo ti raccontiamo cosa è arrivato in cucina e come lo prepariamo.</p>
+          <a class="text-link ask-catch" target="_blank" rel="noopener" href="https://wa.me/393272754436?text=Buongiorno%20Sciabaka%2C%20qual%20%C3%A8%20il%20pescato%20di%20oggi%3F" aria-label="Chiedi su WhatsApp qual è il pescato di oggi"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Chiedici cosa c’è oggi</a>
+        </div>
+      </div>
+      <button class="catch-portrait" data-portrait="Gamberi dello Ionio" type="button" aria-label="Ingrandisci la foto dei gamberi" aria-haspopup="dialog" aria-controls="album">
+        <span class="catch-frame"><img id="gamberi" src="assets/gamberi.jpg" width="941" height="1671" alt="Gamberi freschi dello Ionio, dalle sfumature rosa e rosso corallo" loading="lazy" decoding="async"></span>
+      </button>
+    </section>
+
+    <section class="hero wrap" id="cucina" aria-labelledby="titolo-cucina">
+      <div class="ocean">
+        <div class="intro">
+          <p class="eyebrow">La cucina di Sciabaka</p>
+          <h2 id="titolo-cucina">Dal mare<br><em>al piatto.</em></h2>
+          <p class="lead">Il polpo lo serviamo con crema di ceci al lime, cipolla alla cenere, pane al rosmarino e salvia verde.</p>
+          <div class="actions-hero">
+            <a class="button menu-link" href="#menu">Scopri i menù <svg class="icon" aria-hidden="true"><use href="#freccia-lunga"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="gallery" role="region" aria-label="I piatti di Sciabaka" aria-roledescription="galleria" aria-describedby="gesti" aria-keyshortcuts="ArrowLeft ArrowRight Space" tabindex="0">
+        <div class="photos">
+          <figure class="shot current" data-duration="9900">
+            <img src="assets/polpo.jpg" loading="lazy" width="1088" height="1344" alt="Polpo e crema di ceci con le barche del porto sullo sfondo">
+            <canvas class="glints" aria-hidden="true"></canvas>
+          </figure>
+          <figure class="shot" data-duration="7800" data-nota="La seppia arrosto arriva su un letto di bieta e patate, con sedano rapa, salsa verde e un crostone." aria-hidden="true">
+            <img src="assets/seppia.jpg" width="720" height="1280" alt="Seppia arrosto, bieta e patate con un crostone sul piatto verde acqua">
+            <video muted playsinline preload="none" src="assets/seppia.mp4" aria-hidden="true"></video>
+          </figure>
+          <figure class="shot spadellata" data-duration="9200" data-nota="Facciamo saltare le cozze in padella. Tieni da parte un po’ di pane per la scarpetta." aria-hidden="true">
+            <img src="assets/cozze.jpg" width="720" height="1280" alt="Le cozze saltano in padella tra le nuvole di vapore">
+            <video id="cozze" width="720" height="1280" muted playsinline preload="none" src="assets/cozze.mp4" aria-hidden="true"></video>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+    <section id="menu" aria-labelledby="titolo-menu">
+      <div class="wrap menu-grid">
+        <div class="menu-list">
+          <h2 id="titolo-menu">I nostri <em>menù</em></h2>
+          <p>Dal primo caffè sul molo alla cena in riva allo Ionio.</p>
+          <a class="entry" href="https://sciabaka.com/menu/colazione?locale=it" target="_blank" rel="noopener">
+            <div><h3>Colazione</h3><span>07:30 – 11:00</span></div>
+            <svg class="icon diagonal" aria-hidden="true"><use href="#freccia"/></svg>
+          </a>
+          <a class="entry" href="https://sciabaka.com/menu/cena?locale=it" target="_blank" rel="noopener">
+            <div><h3>Il ristorante</h3><span>12:30 – 15:00 <b>·</b> 19:30 – 23:00</span></div>
+            <svg class="icon diagonal" aria-hidden="true"><use href="#freccia"/></svg>
+          </a>
+          <a class="entry" href="https://sciabaka.com/menu/aperitivo?locale=it" target="_blank" rel="noopener">
+            <div><h3>Aperitivo</h3><span>18:00 – 21:00</span></div>
+            <svg class="icon diagonal" aria-hidden="true"><use href="#freccia"/></svg>
+          </a>
+        </div>
+
+        <div class="kitchen">
+          <span id="descrizione-film" hidden>Lo chef di Sciabaka prepara il polpo con la crema di ceci.</span>
+          <button class="cinema" data-video="il video dello chef" type="button" aria-label="Riproduci il video dello chef" aria-describedby="descrizione-film">
+            <video id="film" aria-hidden="true" preload="none" poster="assets/chef.jpg" muted playsinline loop src="assets/cucina.mp4"></video>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="aperitivo" aria-labelledby="titolo-aperitivo">
+      <div class="moments wrap" id="galleria">
+        <div class="aperitivo-title">
+          <p class="eyebrow">Dalle 18:00 alle 21:00</p>
+          <h2 id="titolo-aperitivo">L’aperitivo<br><em>sul molo.</em></h2>
+        </div>
+        <div class="aperitivo-scene">
+          <button type="button" class="moment glass" data-video="il video dell’aperitivo" aria-label="Riproduci il video dell’aperitivo" aria-describedby="descrizione-aperitivo">
+            <span id="descrizione-aperitivo" hidden>Le bollicine salgono fra i cubetti di ghiaccio in un bicchiere con una scorza di agrume.</span>
+            <video id="bicchiere" width="720" height="1280" muted playsinline loop preload="none" aria-hidden="true" poster="assets/aperitivo.jpg" src="assets/aperitivo.mp4"></video>
+          </button>
+          <button type="button" class="moment plates" data-portrait="Gamberi croccanti" aria-label="Ingrandisci la foto dei gamberi croccanti" aria-haspopup="dialog" aria-controls="album">
+            <span class="porcelain"><img id="gamberi-croccanti" src="assets/gamberi-croccanti.jpg" width="941" height="1672" loading="lazy" decoding="async" alt="Tre piatti a mezzaluna con gamberi in crosta dorata e salse rosa e arancione"></span>
+          </button>
+        </div>
+        <div class="aperitivo-copy">
+          <p>Scegli il tuo drink e goditi il rientro delle barche. Noi portiamo in tavola i gamberi croccanti e gli altri piattini di mare da condividere.</p>
+          <a class="button menu-link" href="https://sciabaka.com/menu/aperitivo?locale=it" target="_blank" rel="noopener">Menù dell’aperitivo <svg class="icon diagonal" aria-hidden="true"><use href="#freccia"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="dove-siamo" class="arrival-info wrap" aria-labelledby="titolo-visita">
+      <div class="info-copy">
+        <p class="eyebrow">Dove siamo</p>
+        <h2 id="titolo-visita">Prima di <em>venire.</em></h2>
+        <details open>
+          <summary>Come arrivo al ristorante?</summary>
+          <p>Raggiungi il Porto delle Grazie di Roccella Ionica. Sul molo, tra la pineta e la darsena, cerca la veranda bianca di Sciabaka.</p>
+          <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sciabaka%2C+Porto+delle+Grazie%2C+Roccella+Ionica%2C+Italia" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#mappa"/></svg>Apri Google Maps</a>
+        </details>
+        <details>
+          <summary>Come prenoto un tavolo?</summary>
+          <p>Scegli giorno, orario e numero di persone, poi invia la richiesta su WhatsApp o via email. Il tavolo è riservato quando ricevi la nostra conferma.</p>
+          <a class="text-link" href="prenota/" data-book><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Prenota un tavolo</a>
+        </details>
+        <details>
+          <summary>Posso chiedere un tavolo all’aperto?</summary>
+          <p>Scrivilo nelle note della prenotazione o chiamaci. Ti diremo se per l’orario che hai scelto c’è un tavolo libero sul molo.</p>
+          <a class="text-link" href="tel:+390964368776"><svg class="icon" aria-hidden="true"><use href="#telefono"/></svg>+39 0964 368776</a>
+        </details>
+      </div>
+      <figure class="aerial">
+        <button class="print" type="button" data-photo="panorama" aria-label="Ingrandisci la veduta aerea del porto">
+          <img src="assets/panorama.jpg" id="panorama" alt="Il Porto delle Grazie dall’alto, tra la pineta di Roccella e lo Ionio" width="1104" height="798" data-view="Il porto dall’alto" loading="lazy">
+        </button>
+        <figcaption>Porto delle Grazie, Roccella Ionica</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <dialog id="album" aria-label="Fotografie del ristorante e del porto">
+    <img class="album-logo" src="assets/sciabaka.png" alt="Sciabaka" width="862" height="361">
+    <button class="close-album" type="button" aria-label="Chiudi le fotografie" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="enlargement"><img alt=""></div>
+    <div class="album-bar bearings">
+      <button type="button" aria-label="Immagine precedente"><svg class="icon" aria-hidden="true"><use href="#freccia-lunga"/></svg></button>
+      <p aria-live="polite" aria-atomic="true"></p>
+      <button type="button" aria-label="Immagine successiva"><svg class="icon" aria-hidden="true"><use href="#freccia-lunga"/></svg></button>
+    </div>
+  </dialog>
+
+
+  <footer>
+    <div class="wrap">
+      <div class="visit">
+        <div>
+          <h2>Un tavolo <em>al porto.</em></h2>
+          <a class="button book" href="prenota/" data-book>Prenota un tavolo<svg class="icon diagonal" aria-hidden="true"><use href="#freccia"/></svg></a>
+        </div>
+        <address>
+          <p>Porto delle Grazie · Roccella Ionica (RC)</p>
+          <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sciabaka%2C+Porto+delle+Grazie%2C+Roccella+Ionica%2C+Italia" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#mappa"/></svg>Come arrivare</a>
+          <a class="text-link" href="tel:+390964368776"><svg class="icon" aria-hidden="true"><use href="#telefono"/></svg>+39 0964 368776</a>
+        </address>
+      </div>
+      <div class="foot">
+        <img src="assets/sciabaka.png" width="862" height="361" alt="Sciabaka">
+        <a href="https://www.instagram.com/sciabaka/" class="social" aria-label="Sciabaka su Instagram" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#insta"/></svg></a>
+        <button class="replay" type="button" hidden>Rivedi l’intro</button>
+        <a href="#inizio" class="top">Torna su <svg class="icon" aria-hidden="true"><use href="#freccia"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <rect x="3.25" y="5" width="17.5" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3.5 10h17M8 14h.2m3.7 0h.2m3.7 0h.2M8 17.5h.2m3.7 0h.2"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path stroke-width="1.7" d="M20.9 11.7a9.05 9.05 0 0 1-13.35 7.95L2.7 21l1.37-4.75A9.05 9.05 0 1 1 20.9 11.7Z"/>
+      <path fill="currentColor" stroke="none" d="M8.34 6.96c.29-.15.87-.13 1.14-.09.3.03.47.25.59.53l.82 1.99c.1.23.1.44-.03.66-.18.33-.56.79-.81 1.04-.14.15-.19.32-.06.55.79 1.31 1.95 2.32 3.28 2.85.24.1.41.07.57-.13l.99-1.21c.18-.2.38-.24.61-.15l2.27 1.08c.24.12.29.2.29.39.02.66-.27 1.68-.93 2.1-.64.41-1.49.73-2.56.45-1.29-.33-3.02-1.08-4.62-2.59C8.6 13.1 7.05 11 7.06 9.39c.01-1.09.54-1.96 1.28-2.43Z"/>
+    </symbol>
+  </svg>
+
+</body>
+</html>
